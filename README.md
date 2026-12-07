@@ -1,3 +1,3 @@
 # learn_arabic
 
-SkillDev Academy Arabic course. No master prompt yet; not started.
+SkillDev Academy "Quran Mastery 180" course. Master prompt in MASTER_PROMPT.md; not started yet.
