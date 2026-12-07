@@ -465,6 +465,9 @@ Include:
 * Root-family recognition.
 * Morphological variation recognition.
 
+AUDIO & VOICE STANDARD (shared with the other SkillDev language sites; this site is stricter)
+Hearing the language is the most important part of learning it. Reuse the shared audio architecture used on the Chinese and Korean sites: `src/lib/audio.ts`, a Listen/Slow audio control component and an audio manifest, with Listen and Slow buttons beside every letter, harakat example, Makhraj example, Tajweed example, vocabulary word and reading exercise.
+Playback order here is: (a) a verified recording by a qualified human Qari from the manifest; else (b) an explicit "Audio unavailable" message. The synthetic browser-voice fallback that the other sites use is DISABLED on this site, because Quranic text and pronunciation must never be spoken by text-to-speech. Never show a control that does nothing. Slow playback uses a learner setting with pitch preserved. Test the unavailable message, the manifest lookup and the Slow rate.
 THIS IS A CRITICAL REQUIREMENT.
 Quranic recitation audio must come from qualified human Qari recordings.
 Never use ordinary browser Text-to-Speech to generate Quranic recitation.
