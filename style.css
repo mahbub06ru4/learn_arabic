@@ -34,3 +34,21 @@ audio { vertical-align:middle; max-width:100%; }
 footer { margin-top:30px; border-top:1px solid var(--line); color:var(--mute); font-size:.85rem; }
 footer a { color:var(--accent); }
 .word .ar { line-height:2.4; padding-bottom:6px; }
+a.button { display:inline-block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:10px; padding:6px 14px; background:var(--card); }
+a.button.primary { background:var(--accent); color:#fff; }
+progress { width:100%; accent-color:var(--accent); }
+.lessons { list-style:none; padding:0; } .lessons a { color:var(--accent); }
+.body { white-space:pre-line; }
+fieldset { border:1px solid var(--line); border-radius:10px; margin:0 0 12px; }
+fieldset label { display:block; padding:4px 0; }
+fieldset.ok { border-color:var(--accent); background:var(--soft); }
+fieldset.bad { border-color:#c0473a; background:#fbe4e1; }
+.lessons li { padding:4px 0; }
+.lessons .ar { font-size:1.35rem; line-height:1.8; }
+.row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:8px 0; padding:8px 14px; }
+.row.has { border-color:var(--accent); background:var(--soft); }
+.row .ar { min-width:60px; text-align:center; }
+.tile.missing { opacity:.55; border-style:dashed; }
+input { font:inherit; border:1px solid var(--line); border-radius:8px; padding:4px 8px; }
+summary { cursor:pointer; }
+.lessons li span { color:var(--mute); }

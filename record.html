@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>শিক্ষকের রেকর্ডিং পাতা</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Sans+Bengali:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>শিক্ষকের রেকর্ডিং পাতা</h1>
+<div class="card">
+  <p>প্রতিটি লাইনে <b>রেকর্ড</b> চাপুন, পরিষ্কার করে একবার উচ্চারণ করুন, তারপর <b>থামান</b> চাপুন। শুনে দেখুন; ভুল হলে আবার রেকর্ড করুন।<br>
+  Press Record, say the sound once, press Stop. Recordings stay in this browser until you download them.</p>
+  <label>ক্বারী/শিক্ষকের নাম (Reciter name) <input id="reciter" autocomplete="name"></label>
+  <p><b id="count"></b></p>
+  <button type="button" class="primary" id="export">সব রেকর্ডিং ডাউনলোড (ZIP)</button>
+  <p id="msg" role="status"></p>
+</div>
+<div id="list"></div>
+<script src="data.js"></script>
+<script src="sounds.js"></script>
+<script src="zip.js"></script>
+<script src="record.js"></script>
+</body>
+</html>

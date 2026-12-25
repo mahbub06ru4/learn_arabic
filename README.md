@@ -16,10 +16,17 @@ Open http://localhost:8090. Plain HTML, CSS and JavaScript; no build step.
 
 ## Not yet covered from MASTER_PROMPT.md
 
-React/TypeScript build, 180-day curriculum, Makhraj diagrams, Sifat, Tajweed, assessments, Indo-Pak script,
+React/TypeScript build, months 3-6 of the curriculum, Makhraj diagrams, Sifat, Tajweed, assessments, Indo-Pak script,
 teacher review workflow. Content has not been reviewed by a Quran teacher.
 
 ## Publishing
 
 Live address: https://quran.skilldev.org/ (GitHub Pages, branch `main`, folder `/`; a private repository needs a paid plan).
 DNS record at skilldev.org: `CNAME  quran  mahbub06ru4.github.io`
+
+## Teacher recordings
+
+1. The teacher opens `record.html` (needs https or localhost), records, enters their name and downloads the ZIP.
+   Recordings stay in that browser until downloaded.
+2. Unzip into this folder so the files land in `audio/letters/`. Listen to them, set `"verified": true` in
+   `manifest.json` only after a qualified teacher has checked them, then commit and push.

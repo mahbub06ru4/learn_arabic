@@ -5,7 +5,7 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 
 let lang = store('lang') || 'bn';
 const TEXT = {
-  bn: { brand: 'কুরআন শুনে শিখুন', letters: 'বর্ণ', harakat: 'হারাকাত', surah: 'শুনে পড়ুন', listen: 'শুনে চিনুন', spell: 'বানান অনুশীলন',
+  bn: { brand: 'কুরআন শুনে শিখুন', start: 'আলিফ বা তা', meet: '১. বর্ণের নাম', voweled: '২. হরকতসহ', join: '৩. জোড়া লাগান', quizme: '৪. শুনে বেছে নিন', notYet: 'এই ধ্বনি এখনো রেকর্ড হয়নি।', reciterIs: 'কণ্ঠ:', unchecked: 'যাচাই বাকি', needMore: 'অনুশীলনের জন্য আরও রেকর্ডিং দরকার।', course: 'কোর্স', month: 'মাস', week: 'সপ্তাহ', day: 'দিন', draft: '১৮০ দিনের এই পরিকল্পনা খসড়া; কোনো কুরআন শিক্ষক এখনো যাচাই করেননি।', progress: 'অগ্রগতি', cont: 'চালিয়ে যান', done: 'পাঠ শেষ করেছি', isDone: '✓ সম্পন্ন', quiz: 'মাসিক কুইজ', submit: 'জমা দিন', passed: 'উত্তীর্ণ', failed: 'উত্তীর্ণ হতে ৭০% লাগবে', answerAll: 'সব প্রশ্নের উত্তর দিন', soon: 'যোগ্য শিক্ষকের যাচাইয়ের পর যুক্ত হবে', hearLetters: 'এই পাঠের বর্ণ শুনুন', prev: '← আগেরটি', letters: 'বর্ণ', harakat: 'হারাকাত', surah: 'শুনে পড়ুন', listen: 'শুনে চিনুন', spell: 'বানান অনুশীলন',
     speed: 'গতি', repeat: 'পুনরাবৃত্তি', stop: 'থামান', play: 'শুনুন', playAll: 'পুরো আয়াত', forms: 'শুরুতে · মাঝে · শেষে',
     record: '🎙 নিজে বলুন', stopRec: '⏹ রেকর্ড শেষ', mine: 'আমার কণ্ঠ', pick: 'শব্দটি কোন বর্ণ দিয়ে শুরু?', again: '🔊 আবার শুনুন', next: 'পরেরটি →',
     right: '✓ সঠিক!', wrong: '✗ আবার চেষ্টা করুন', score: 'স্কোর', tiles: 'ধাপ ১: হরকতসহ সাজান', type: 'ধাপ ২: নিজে লিখুন', typeHint: 'শুধু বর্ণগুলো লিখুন (হরকত ছাড়া)',
@@ -13,7 +13,7 @@ const TEXT = {
     human: 'সব অডিও মানুষের তিলাওয়াত; কম্পিউটার-কণ্ঠ নেই। আলাদা বর্ণের ক্বারী-রেকর্ডিং এখনো যুক্ত হয়নি, তাই কুরআনের শব্দে বর্ণটি শুনুন।', inWords: 'কুরআনের শব্দে শুনুন', noExample: 'এই অংশে উদাহরণ নেই।', micFail: 'মাইক্রোফোন ব্যবহার করা যায়নি।',
     teacher: 'এটি অনুশীলনের সহায়ক, যোগ্য কুরআন শিক্ষকের বিকল্প নয়। মাখরাজ ও তাজবীদ শিক্ষকের কাছে শুনিয়ে ঠিক করুন।',
     credits: 'কুরআনের টেক্সট, শব্দ-অডিও ও অনুবাদ: Quran.com (Quran Foundation)। আয়াত তিলাওয়াত: মিশারি রাশিদ আল-আফাসি।' },
-  en: { brand: 'Learn Quran by Listening', letters: 'Letters', harakat: 'Vowel marks', surah: 'Read along', listen: 'Hear & pick', spell: 'Spelling practice',
+  en: { brand: 'Learn Quran by Listening', start: 'Alif Ba Ta', meet: '1. Letter names', voweled: '2. With vowel marks', join: '3. Join them', quizme: '4. Hear and choose', notYet: 'This sound has not been recorded yet.', reciterIs: 'Voice:', unchecked: 'not yet verified', needMore: 'More recordings are needed for this practice.', course: 'Course', month: 'Month', week: 'Week', day: 'Day', draft: 'This 180-day plan is a draft that no Quran teacher has reviewed yet.', progress: 'Progress', cont: 'Continue', done: 'Mark lesson complete', isDone: '✓ Completed', quiz: 'Monthly quiz', submit: 'Submit', passed: 'Passed', failed: 'You need 70% to pass', answerAll: 'Answer every question', soon: 'Added after review by a qualified teacher', hearLetters: 'Hear the letters in this lesson', prev: '← Previous', letters: 'Letters', harakat: 'Vowel marks', surah: 'Read along', listen: 'Hear & pick', spell: 'Spelling practice',
     speed: 'Speed', repeat: 'Repeat', stop: 'Stop', play: 'Listen', playAll: 'Whole ayah', forms: 'Start · middle · end',
     record: '🎙 Say it', stopRec: '⏹ Stop recording', mine: 'My voice', pick: 'Which letter does the word start with?', again: '🔊 Hear again', next: 'Next →',
     right: '✓ Correct!', wrong: '✗ Try again', score: 'Score', tiles: 'Level 1: arrange with vowel marks', type: 'Level 2: type it yourself', typeHint: 'Type the letters only (no vowel marks)',
@@ -102,7 +102,96 @@ const wordButtons = list => `<div class="words rtl">${list.map((w, j) => `<butto
 const bindWords = (el, list) => el.querySelectorAll('.word').forEach(b => b.onclick = () => play([{ url: list[b.dataset.w].url, el: b }]));
 
 /* ---------- views ---------- */
+// same six-month outline as the SkillDev course; months without material stay locked
+const MONTHS = [['আরবি বর্ণমালা ও স্বরচিহ্ন', 'Arabic letters and vowel marks'], ['যুক্তবর্ণ ও পড়া', 'Joining letters and reading'], ['মাখরাজুল হুরূফ', 'Makharij al-Huruf'], ['সিফাত ও তাজবীদ', 'Sifat and Tajweed'], ['উন্নত তাজবীদ', 'Applied Tajweed'], ['সাবলীল তিলাওয়াত', 'Fluent Quran reading']];
+const li = () => lang === 'bn' ? 0 : 1;
+const lessonText = l => ({ title: l[li() * 2], body: l[li() * 2 + 1] });
+const completed = () => new Set(store('lessons') || []);
+const withArabic = s => esc(s).replace(/[\u0600-\u06FF]+(?: [\u0600-\u06FF]+)*/g, x => `<bdi class="ar">${x}</bdi>`);
+const allLessons = () => COURSE.flatMap((m, i) => m.lessons.map((_, j) => `${i}-${j}`));
+
+// teacher recordings, unpacked from the ZIP made by record.html
+let manifestLoad;
+const manifest = () => manifestLoad ||= fetch('audio/letters/manifest.json').then(r => r.ok ? r.json() : null).catch(() => null).then(m => m || { sounds: {} });
+
 const views = {
+  async start(app, alive) {
+    const m = await manifest(); if (!alive()) return;
+    const url = id => m.sounds[id] && 'audio/letters/' + m.sounds[id];
+    const cur = +(store('start') ?? 1), letter = LETTERS[cur], id = letter[0];
+    const tile = (sid, text, label) => `<button type="button" class="tile ${url(sid) ? '' : 'missing'}" data-s="${sid}"><span class="ar huge">${text}</span><span>${label}</span></button>`;
+    const pair = [syllable(letter[1], '\u064E'), syllable('ت', '\u064E')];
+    app.innerHTML = `${m.reciter ? `<p class="hint">${t('reciterIs')} ${esc(m.reciter)}${m.verified ? '' : ` (${t('unchecked')})`}</p>` : ''}
+      <div class="chips rtl">${LETTERS.map((x, i) => `<button type="button" class="ar ${i === cur ? 'on' : ''}" data-i="${i}">${x[1]}</button>`).join('')}</div><p id="msg" role="status" class="hint"></p>
+      <section class="card center"><h3>${t('meet')}</h3><div class="grid">${tile(id + '-name', letter[1], esc(L(letter).name))}</div></section>
+      <section class="card"><h3>${t('voweled')}</h3><div class="grid rtl">${VOWELS.map(([v, mark, bn, en]) => tile(`${id}-${v}`, syllable(letter[1], mark), lang === 'bn' ? bn : en)).join('')}</div></section>
+      <section class="card center"><h3>${t('join')}</h3><p class="ar huge" dir="rtl">${pair[0]} + ${pair[1]} = ${pair.join('')}</p><button type="button" class="primary" id="joined">🔊 ${t('play')}</button></section>
+      <section class="card center" id="drill"><h3>${t('quizme')}</h3></section><div id="recbox"></div>`;
+    const missing = () => { $('#msg').textContent = t('notYet'); };
+    app.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { store('start', +b.dataset.i); render(); });
+    app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => url(b.dataset.s) ? play([{ url: url(b.dataset.s), el: b }]) : missing());
+    $('#joined').onclick = () => { const both = [url(id + '-fatha'), url('ta-fatha')]; both.every(Boolean) ? play(both.map(u => ({ url: u }))) : missing(); };
+    recorderUI($('#recbox'));
+    const have = VOWELS.filter(([v]) => url(`${id}-${v}`)), drill = $('#drill');
+    if (have.length < 2) return drill.insertAdjacentHTML('beforeend', `<p class="hint">${t('needMore')}</p>`);
+    const round = () => {
+      const answer = shuffle(have)[0];
+      drill.innerHTML = `<h3>${t('quizme')}</h3><button type="button" class="primary" data-again>${t('again')}</button><div class="grid rtl">${have.map(([v, mark]) => `<button type="button" class="tile" data-v="${v}"><span class="ar huge">${syllable(letter[1], mark)}</span></button>`).join('')}</div><p role="status"></p><button type="button" data-next>${t('next')}</button>`;
+      const hear = () => play([{ url: url(`${id}-${answer[0]}`) }]);
+      $('[data-again]', drill).onclick = hear;
+      $('[data-next]', drill).onclick = () => { round(); $('[data-again]', drill).click(); };
+      drill.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const ok = b.dataset.v === answer[0]; b.classList.add(ok ? 'ok' : 'bad'); $('[role=status]', drill).textContent = ok ? t('right') : t('wrong'); });
+    };
+    round();
+  },
+
+  course(app) {
+    const lessons = completed(), ticked = new Set(store('days') || []), scores = store('quiz') || {};
+    // a day is done when ticked, or when its lesson is completed or its quiz passed
+    const isDone = (no, to = '') => ticked.has(no) || (to.startsWith('lesson-') && lessons.has(to.slice(7))) || (to.startsWith('quiz-') && scores[to.slice(5)] >= 70);
+    const open = PLAN.flat().map((x, i) => [i + 1, x[2]]).filter(([, to]) => to);
+    const count = open.filter(([no, to]) => isDone(no, to)).length, next = open.find(([no, to]) => !isDone(no, to));
+    const day = ([bn, en, to], no) => `<li>${to ? `<input type="checkbox" data-day="${no}" ${isDone(no, to) ? 'checked' : ''} aria-label="${t('day')} ${no}">` : ''} <b>${t('day')} ${no}</b> ${to ? `<a href="#${to}">${withArabic(lang === 'bn' ? bn : en)}</a>` : `<span>${withArabic(lang === 'bn' ? bn : en)}</span>`}</li>`;
+    app.innerHTML = `<p><a class="button" href="#start">${t('start')} →</a></p><div class="card"><b>${t('progress')}: ${count}/${open.length}</b><progress max="${open.length}" value="${count}"></progress><p class="hint">${t('draft')}</p>${next ? `<a class="button primary" href="#${next[1]}">${t('cont')}: ${t('day')} ${next[0]} →</a>` : ''}</div>` +
+      MONTHS.map((title, m) => `<details class="card" ${next && Math.ceil(next[0] / 30) === m + 1 ? 'open' : ''}><summary><b>${t('month')} ${m + 1}: ${title[li()]}</b></summary>${PLAN[m][0][2] ? '' : `<p class="hint">${t('soon')}</p>`}${[0, 7, 14, 22].map((from, w) => `<h3>${t('week')} ${m * 4 + w + 1}</h3><ul class="lessons">${PLAN[m].slice(from, [7, 14, 22, 30][w]).map((x, k) => day(x, m * 30 + from + k + 1)).join('')}</ul>`).join('')}</details>`).join('');
+    app.querySelectorAll('[data-day]').forEach(b => b.onchange = () => { const set = new Set(store('days') || []); set[b.checked ? 'add' : 'delete'](+b.dataset.day); store('days', [...set]); render(); });
+  },
+
+  lesson(app, alive, [m, n]) {
+    const l = COURSE[m]?.lessons[n]; if (!l) return views.course(app);
+    const { title, body } = lessonText(l), id = `${m}-${n}`, ids = allLessons(), at = ids.indexOf(id);
+    const letters = [...new Set((body.match(/(?<![\u0600-\u06FF])[\u0621-\u064A](?![\u0600-\u06FF])/g) || []))];
+    app.innerHTML = `<article class="card"><p><a href="#course">${t('course')}</a> · ${t('month')} ${+m + 1}</p><h2>${withArabic(title)}</h2><div class="body">${withArabic(body)}</div></article>` +
+      (letters.length ? `<div class="card"><p>${t('hearLetters')}</p><div class="chips rtl">${letters.map(c => `<button type="button" class="ar" data-c="${c}">${c}</button>`).join('')}</div><div id="ex"></div></div>` : '') +
+      `<div id="recbox"></div><p>${at > 0 ? `<a class="button" href="#lesson-${ids[at - 1]}">${t('prev')}</a> ` : ''}<button type="button" class="primary" id="done">${completed().has(id) ? t('isDone') : t('done')}</button> <a class="button" href="#${at + 1 < ids.length ? 'lesson-' + ids[at + 1] : 'course'}">${t('next')}</a></p>`;
+    recorderUI($('#recbox'));
+    $('#done').onclick = e => { store('lessons', [...completed().add(id)]); e.target.textContent = t('isDone'); };
+    app.querySelectorAll('[data-c]').forEach(b => b.onclick = async () => {
+      const box = $('#ex'); box.textContent = t('loading');
+      try {
+        const list = examples(await allWords(), b.dataset.c);
+        if (!alive()) return;
+        box.innerHTML = wordButtons(list); bindWords(box, list);
+      } catch { box.textContent = t('fail'); }
+    });
+  },
+
+  quiz(app, alive, [m]) {
+    if (!COURSE[m]) return views.course(app);
+    const [titles, questions] = COURSE[m].quiz;
+    // question text and options are written once, in the course's own wording
+    app.innerHTML = `<form class="card"><h2>${titles[li()]}</h2>${questions.map(([q, opts], i) => `<fieldset><legend>${withArabic(q)}</legend>${opts.map((o, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${withArabic(o)}</label>`).join('')}</fieldset>`).join('')}<button class="primary">${t('submit')}</button> <a class="button" href="#course">${t('course')}</a><p id="res" role="status"></p></form>`;
+    $('form', app).onsubmit = e => {
+      e.preventDefault();
+      const picked = questions.map((_, i) => e.target.elements['q' + i].value);
+      if (picked.includes('')) return $('#res').textContent = t('answerAll');
+      const right = questions.filter((q, i) => +picked[i] === q[2]).length, pct = Math.round(right * 100 / questions.length);
+      app.querySelectorAll('fieldset').forEach((f, i) => { f.className = +picked[i] === questions[i][2] ? 'ok' : 'bad'; });
+      store('quiz', { ...store('quiz'), [m]: Math.max(pct, (store('quiz') || {})[m] || 0) });
+      $('#res').textContent = `${right}/${questions.length} (${pct}%): ${pct >= 70 ? t('passed') : t('failed')}`;
+    };
+  },
+
   async letters(app, alive) {
     const done = new Set(store('heard') || []);
     app.innerHTML = `<p class="hint">${t('human')}</p><div id="detail" class="card" hidden></div><div class="grid rtl">${LETTERS.map((x, i) => { const l = L(x); return `<button type="button" class="tile ${done.has(l.id) ? 'done' : ''}" data-i="${i}"><span class="ar big">${l.ch}</span><span>${esc(l.name)}</span></button>`; }).join('')}</div>`;
@@ -209,7 +298,9 @@ const clusters = s => s.match(/\P{M}\p{M}*/gu).filter(c => c.trim());
 const bare = s => s.replace(/\u0640\u064E?\u0654/g, 'ء').normalize('NFC').replace(/[\p{M}\u0640\u06E5\u06E6\s]/gu, '').replace(/ٱ/g, 'ا');
 
 /* ---------- shell ---------- */
-const route = () => views[location.hash.slice(1)] ? location.hash.slice(1) : 'letters';
+const parts = () => location.hash.slice(1).split('-');
+const route = () => views[parts()[0]] ? parts()[0] : 'course';
+const TABS = ['start', 'course', 'letters', 'harakat', 'surah', 'listen', 'spell'];
 let renderId = 0;
 async function render() {
   stop(); if (recorder?.state === 'recording') recorder.stop();
@@ -217,12 +308,12 @@ async function render() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
   $('#lang').textContent = lang === 'bn' ? 'English' : 'বাংলা';
-  $('#nav').innerHTML = Object.keys(views).map(v => `<a href="#${v}" class="${v === name ? 'on' : ''}">${t(v)}</a>`).join('');
+  $('#nav').innerHTML = TABS.map(v => `<a href="#${v}" class="${v === (['lesson', 'quiz'].includes(name) ? 'course' : name) ? 'on' : ''}">${t(v)}</a>`).join('');
   $('#notice').hidden = true;
-  try { await views[name](app, alive); }
+  try { await views[name](app, alive, parts().slice(1)); }
   catch (e) { console.error(e); if (alive()) app.insertAdjacentHTML('beforeend', `<p class="card">${t('fail')}</p>`); }
 }
 $('#lang').onclick = () => { lang = lang === 'bn' ? 'en' : 'bn'; store('lang', lang); render(); };
 $('#stop').onclick = stop;
-addEventListener('hashchange', render);
+addEventListener('hashchange', () => { scrollTo(0, 0); render(); });
 render();
