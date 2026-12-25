@@ -5,7 +5,7 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 
 let lang = store('lang') || 'bn';
 const TEXT = {
-  bn: { brand: 'কুরআন শুনে শিখুন', start: 'আলিফ বা তা', meet: '১. বর্ণের নাম', voweled: '২. হরকতসহ', join: '৩. জোড়া লাগান', quizme: '৪. শুনে বেছে নিন', notYet: 'এই ধ্বনি এখনো রেকর্ড হয়নি।', reciterIs: 'কণ্ঠ:', unchecked: 'যাচাই বাকি', needMore: 'অনুশীলনের জন্য আরও রেকর্ডিং দরকার।', course: 'কোর্স', month: 'মাস', week: 'সপ্তাহ', day: 'দিন', draft: '১৮০ দিনের এই পরিকল্পনা খসড়া; কোনো কুরআন শিক্ষক এখনো যাচাই করেননি।', progress: 'অগ্রগতি', cont: 'চালিয়ে যান', done: 'পাঠ শেষ করেছি', isDone: '✓ সম্পন্ন', quiz: 'মাসিক কুইজ', submit: 'জমা দিন', passed: 'উত্তীর্ণ', failed: 'উত্তীর্ণ হতে ৭০% লাগবে', answerAll: 'সব প্রশ্নের উত্তর দিন', soon: 'যোগ্য শিক্ষকের যাচাইয়ের পর যুক্ত হবে', hearLetters: 'এই পাঠের বর্ণ শুনুন', prev: '← আগেরটি', letters: 'বর্ণ', harakat: 'হারাকাত', surah: 'শুনে পড়ুন', listen: 'শুনে চিনুন', spell: 'বানান অনুশীলন',
+  bn: { brand: 'কুরআন শুনে শিখুন', start: 'আলিফ বা তা', meet: '১. বর্ণের নাম', voweled: '২. হরকতসহ', join: '৩. জোড়া লাগান', quizme: '৪. শুনে বেছে নিন', silent: 'যে ধাপের রেকর্ডিং নেই, সেটি শুধু দেখানো হয়; পুরো শব্দটি শেষে শোনা যাবে।', notYet: 'এই ধ্বনি এখনো রেকর্ড হয়নি।', reciterIs: 'কণ্ঠ:', unchecked: 'যাচাই বাকি', needMore: 'অনুশীলনের জন্য আরও রেকর্ডিং দরকার।', course: 'কোর্স', month: 'মাস', week: 'সপ্তাহ', day: 'দিন', draft: '১৮০ দিনের এই পরিকল্পনা খসড়া; কোনো কুরআন শিক্ষক এখনো যাচাই করেননি।', progress: 'অগ্রগতি', cont: 'চালিয়ে যান', done: 'পাঠ শেষ করেছি', isDone: '✓ সম্পন্ন', quiz: 'মাসিক কুইজ', submit: 'জমা দিন', passed: 'উত্তীর্ণ', failed: 'উত্তীর্ণ হতে ৭০% লাগবে', answerAll: 'সব প্রশ্নের উত্তর দিন', soon: 'যোগ্য শিক্ষকের যাচাইয়ের পর যুক্ত হবে', hearLetters: 'এই পাঠের বর্ণ শুনুন', prev: '← আগেরটি', letters: 'বর্ণ', harakat: 'হারাকাত', surah: 'শুনে পড়ুন', listen: 'শুনে চিনুন', spell: 'বানান অনুশীলন',
     speed: 'গতি', repeat: 'পুনরাবৃত্তি', stop: 'থামান', play: 'শুনুন', playAll: 'পুরো আয়াত', forms: 'শুরুতে · মাঝে · শেষে',
     record: '🎙 নিজে বলুন', stopRec: '⏹ রেকর্ড শেষ', mine: 'আমার কণ্ঠ', pick: 'শব্দটি কোন বর্ণ দিয়ে শুরু?', again: '🔊 আবার শুনুন', next: 'পরেরটি →',
     right: '✓ সঠিক!', wrong: '✗ আবার চেষ্টা করুন', score: 'স্কোর', tiles: 'ধাপ ১: হরকতসহ সাজান', type: 'ধাপ ২: নিজে লিখুন', typeHint: 'শুধু বর্ণগুলো লিখুন (হরকত ছাড়া)',
@@ -13,7 +13,7 @@ const TEXT = {
     human: 'সব অডিও মানুষের তিলাওয়াত; কম্পিউটার-কণ্ঠ নেই। আলাদা বর্ণের ক্বারী-রেকর্ডিং এখনো যুক্ত হয়নি, তাই কুরআনের শব্দে বর্ণটি শুনুন।', inWords: 'কুরআনের শব্দে শুনুন', noExample: 'এই অংশে উদাহরণ নেই।', micFail: 'মাইক্রোফোন ব্যবহার করা যায়নি।',
     teacher: 'এটি অনুশীলনের সহায়ক, যোগ্য কুরআন শিক্ষকের বিকল্প নয়। মাখরাজ ও তাজবীদ শিক্ষকের কাছে শুনিয়ে ঠিক করুন।',
     credits: 'কুরআনের টেক্সট, শব্দ-অডিও ও অনুবাদ: Quran.com (Quran Foundation)। আয়াত তিলাওয়াত: মিশারি রাশিদ আল-আফাসি।' },
-  en: { brand: 'Learn Quran by Listening', start: 'Alif Ba Ta', meet: '1. Letter names', voweled: '2. With vowel marks', join: '3. Join them', quizme: '4. Hear and choose', notYet: 'This sound has not been recorded yet.', reciterIs: 'Voice:', unchecked: 'not yet verified', needMore: 'More recordings are needed for this practice.', course: 'Course', month: 'Month', week: 'Week', day: 'Day', draft: 'This 180-day plan is a draft that no Quran teacher has reviewed yet.', progress: 'Progress', cont: 'Continue', done: 'Mark lesson complete', isDone: '✓ Completed', quiz: 'Monthly quiz', submit: 'Submit', passed: 'Passed', failed: 'You need 70% to pass', answerAll: 'Answer every question', soon: 'Added after review by a qualified teacher', hearLetters: 'Hear the letters in this lesson', prev: '← Previous', letters: 'Letters', harakat: 'Vowel marks', surah: 'Read along', listen: 'Hear & pick', spell: 'Spelling practice',
+  en: { brand: 'Learn Quran by Listening', start: 'Alif Ba Ta', meet: '1. Letter names', voweled: '2. With vowel marks', join: '3. Join them', quizme: '4. Hear and choose', silent: 'Steps without a recording are shown but not spoken; the whole word plays at the end.', notYet: 'This sound has not been recorded yet.', reciterIs: 'Voice:', unchecked: 'not yet verified', needMore: 'More recordings are needed for this practice.', course: 'Course', month: 'Month', week: 'Week', day: 'Day', draft: 'This 180-day plan is a draft that no Quran teacher has reviewed yet.', progress: 'Progress', cont: 'Continue', done: 'Mark lesson complete', isDone: '✓ Completed', quiz: 'Monthly quiz', submit: 'Submit', passed: 'Passed', failed: 'You need 70% to pass', answerAll: 'Answer every question', soon: 'Added after review by a qualified teacher', hearLetters: 'Hear the letters in this lesson', prev: '← Previous', letters: 'Letters', harakat: 'Vowel marks', surah: 'Read along', listen: 'Hear & pick', spell: 'Spelling practice',
     speed: 'Speed', repeat: 'Repeat', stop: 'Stop', play: 'Listen', playAll: 'Whole ayah', forms: 'Start · middle · end',
     record: '🎙 Say it', stopRec: '⏹ Stop recording', mine: 'My voice', pick: 'Which letter does the word start with?', again: '🔊 Hear again', next: 'Next →',
     right: '✓ Correct!', wrong: '✗ Try again', score: 'Score', tiles: 'Level 1: arrange with vowel marks', type: 'Level 2: type it yourself', typeHint: 'Type the letters only (no vowel marks)',
@@ -32,6 +32,7 @@ function stop() { run++; player.pause(); document.querySelectorAll('.playing').f
 
 function playOne(item) {
   return new Promise(done => {
+    if (!item.url) return setTimeout(done, 900); // a spelling step with no recording is shown, not spoken
     player.src = item.url; player.playbackRate = +$('#speed').value;
     player.onended = player.onpause = done;
     player.onerror = () => { $('#notice').hidden = false; $('#notice').textContent = t('fail'); done(); };
@@ -99,7 +100,32 @@ const examples = (words, ch, n = 6) => {
   return [...first, ...rest].slice(0, n);
 };
 const wordButtons = list => `<div class="words rtl">${list.map((w, j) => `<button type="button" class="word" data-w="${j}"><span class="ar big">${esc(w.ar)}</span><small dir="ltr">${esc(w.tr)}</small><small dir="ltr">${esc(w.mean)}</small></button>`).join('')}</div>`;
-const bindWords = (el, list) => el.querySelectorAll('.word').forEach(b => b.onclick = () => play([{ url: list[b.dataset.w].url, el: b }]));
+const bindWords = (el, list) => el.querySelectorAll('.word').forEach(b => b.onclick = () => spellOut(b, list[b.dataset.w]));
+
+// one step per written letter: its name and vowel mark, with the teacher's recording when one matches exactly
+const MARK_NAMES = { '\u064E': ['যবর', 'fatha'], '\u0650': ['যের', 'kasra'], '\u064F': ['পেশ', 'damma'], '\u0652': ['সুকূন', 'sukun'], '\u06E1': ['সুকূন', 'sukun'], '\u0651': ['তাশদীদ', 'shadda'],
+  '\u064B': ['দুই যবর', 'fathatan'], '\u064D': ['দুই যের', 'kasratan'], '\u064C': ['দুই পেশ', 'dammatan'], '\u0670': ['খাড়া যবর', 'dagger alif'], '\u0653': ['মাদ্দ', 'madd'] };
+function spelling(word, sounds) {
+  return clusters(word).map(c => {
+    const hamza = /[ءأإؤئ\u0654]/.test(c), base = c.replace(/\u0640/g, '')[0];
+    const letter = LETTERS.find(x => x[1] === (hamza ? 'ء' : base === 'ٱ' ? 'ا' : base === 'ى' ? 'ي' : base));
+    const marks = [...c].filter(x => MARK_NAMES[x]);
+    const vowel = VOWELS.find(([, m]) => marks.length === 1 && marks[0] === m);
+    const key = letter && (vowel ? `${letter[0]}-${vowel[0]}` : marks.every(m => m === '\u0652' || m === '\u06E1') ? `${letter[0]}-name` : null);
+    const name = letter ? L(letter).name : base === 'ة' ? (lang === 'bn' ? 'গোল তা' : 'Ta marbuta') : '';
+    return { text: c, label: [name, ...marks.map(m => MARK_NAMES[m][li()])].filter(Boolean).join(' + '), url: sounds[key] && 'audio/letters/' + sounds[key] };
+  });
+}
+async function spellOut(button, word) {
+  stop(); const mine = run, { sounds } = await manifest();
+  if (mine !== run || !button.isConnected) return;
+  document.querySelector('.spellout')?.remove();
+  const steps = spelling(word.ar, sounds), box = document.createElement('div');
+  box.className = 'spellout';
+  box.innerHTML = `<div class="words rtl">${steps.map(x => `<span class="step"><span class="ar big">${esc(x.text)}</span><small dir="ltr">${esc(x.label)}</small></span>`).join('')}</div>${steps.some(x => !x.url) ? `<p class="hint">${t('silent')}</p>` : ''}`;
+  button.parentElement.after(box);
+  play([...steps.map((x, i) => ({ url: x.url, el: box.querySelectorAll('.step')[i] })), { url: word.url, el: button }]);
+}
 
 /* ---------- views ---------- */
 // same six-month outline as the SkillDev course; months without material stay locked
@@ -233,7 +259,7 @@ const views = {
     $('#ayahs').innerHTML = verses.map((v, i) => `<section class="card" data-v="${i}"><div class="words rtl">${v.words.map((w, j) => `<button type="button" class="word" data-w="${j}"><span class="ar big">${esc(w.ar)}</span><small dir="ltr">${esc(w.tr)}</small><small dir="ltr">${esc(w.mean)}</small></button>`).join('')}</div><button type="button" class="all">▶ ${t('playAll')} ${v.n}</button></section>`).join('');
     app.querySelectorAll('section[data-v]').forEach(sec => {
       const v = verses[sec.dataset.v];
-      sec.querySelectorAll('.word').forEach(b => b.onclick = () => play([{ url: v.words[b.dataset.w].url, el: b }]));
+      bindWords(sec, v.words);
       $('.all', sec).onclick = () => play([{ url: v.url, el: sec }]);
     });
   },
