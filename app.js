@@ -5,7 +5,7 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 
 let lang = store('lang') || 'bn';
 const TEXT = {
-  bn: { brand: 'কুরআন শুনে শিখুন', start: 'আলিফ বা তা', meet: '১. বর্ণের নাম', voweled: '২. হরকতসহ', join: '৩. জোড়া লাগান', quizme: '৪. শুনে বেছে নিন', silent: 'যে ধাপের রেকর্ডিং নেই, সেটি শুধু দেখানো হয়; পুরো শব্দটি শেষে শোনা যাবে।', notYet: 'এই ধ্বনি এখনো রেকর্ড হয়নি।', reciterIs: 'কণ্ঠ:', unchecked: 'যাচাই বাকি', needMore: 'অনুশীলনের জন্য আরও রেকর্ডিং দরকার।', course: 'কোর্স', month: 'মাস', week: 'সপ্তাহ', day: 'দিন', draft: '১৮০ দিনের এই পরিকল্পনা খসড়া; কোনো কুরআন শিক্ষক এখনো যাচাই করেননি।', progress: 'অগ্রগতি', cont: 'চালিয়ে যান', done: 'পাঠ শেষ করেছি', isDone: '✓ সম্পন্ন', quiz: 'মাসিক কুইজ', submit: 'জমা দিন', passed: 'উত্তীর্ণ', failed: 'উত্তীর্ণ হতে ৭০% লাগবে', answerAll: 'সব প্রশ্নের উত্তর দিন', soon: 'যোগ্য শিক্ষকের যাচাইয়ের পর যুক্ত হবে', hearLetters: 'এই পাঠের বর্ণ শুনুন', prev: '← আগেরটি', letters: 'বর্ণ', harakat: 'হারাকাত', surah: 'শুনে পড়ুন', listen: 'শুনে চিনুন', spell: 'বানান অনুশীলন',
+  bn: { brand: 'কুরআন শুনে শিখুন', start: 'আলিফ বা তা', meet: '১. বর্ণের নাম', voweled: '২. হরকতসহ', join: '৩. জোড়া লাগান', quizme: '৪. শুনে বেছে নিন', silent: 'যে ধাপের রেকর্ডিং নেই, সেটি শুধু দেখানো হয়; পুরো শব্দটি শেষে শোনা যাবে।', tap: 'যেকোনো বর্ণে ক্লিক করে শুনুন।', inExample: 'আলাদা ধ্বনির রেকর্ডিং এখনো নেই। এই শব্দের শুরুতে শুনুন:', notYet: 'এই ধ্বনি এখনো রেকর্ড হয়নি।', reciterIs: 'কণ্ঠ:', unchecked: 'যাচাই বাকি', needMore: 'অনুশীলনের জন্য আরও রেকর্ডিং দরকার।', course: 'কোর্স', month: 'মাস', week: 'সপ্তাহ', day: 'দিন', draft: '১৮০ দিনের এই পরিকল্পনা খসড়া; কোনো কুরআন শিক্ষক এখনো যাচাই করেননি।', progress: 'অগ্রগতি', cont: 'চালিয়ে যান', done: 'পাঠ শেষ করেছি', isDone: '✓ সম্পন্ন', quiz: 'মাসিক কুইজ', submit: 'জমা দিন', passed: 'উত্তীর্ণ', failed: 'উত্তীর্ণ হতে ৭০% লাগবে', answerAll: 'সব প্রশ্নের উত্তর দিন', soon: 'যোগ্য শিক্ষকের যাচাইয়ের পর যুক্ত হবে', hearLetters: 'এই পাঠের বর্ণ শুনুন', prev: '← আগেরটি', letters: 'বর্ণ', harakat: 'হারাকাত', surah: 'শুনে পড়ুন', listen: 'শুনে চিনুন', spell: 'বানান অনুশীলন',
     speed: 'গতি', repeat: 'পুনরাবৃত্তি', stop: 'থামান', play: 'শুনুন', playAll: 'পুরো আয়াত', forms: 'শুরুতে · মাঝে · শেষে',
     record: '🎙 নিজে বলুন', stopRec: '⏹ রেকর্ড শেষ', mine: 'আমার কণ্ঠ', pick: 'শব্দটি কোন বর্ণ দিয়ে শুরু?', again: '🔊 আবার শুনুন', next: 'পরেরটি →',
     right: '✓ সঠিক!', wrong: '✗ আবার চেষ্টা করুন', score: 'স্কোর', tiles: 'ধাপ ১: হরকতসহ সাজান', type: 'ধাপ ২: নিজে লিখুন', typeHint: 'শুধু বর্ণগুলো লিখুন (হরকত ছাড়া)',
@@ -13,7 +13,7 @@ const TEXT = {
     human: 'সব অডিও মানুষের তিলাওয়াত; কম্পিউটার-কণ্ঠ নেই। আলাদা বর্ণের ক্বারী-রেকর্ডিং এখনো যুক্ত হয়নি, তাই কুরআনের শব্দে বর্ণটি শুনুন।', inWords: 'কুরআনের শব্দে শুনুন', noExample: 'এই অংশে উদাহরণ নেই।', micFail: 'মাইক্রোফোন ব্যবহার করা যায়নি।',
     teacher: 'এটি অনুশীলনের সহায়ক, যোগ্য কুরআন শিক্ষকের বিকল্প নয়। মাখরাজ ও তাজবীদ শিক্ষকের কাছে শুনিয়ে ঠিক করুন।',
     credits: 'কুরআনের টেক্সট, শব্দ-অডিও ও অনুবাদ: Quran.com (Quran Foundation)। আয়াত তিলাওয়াত: মিশারি রাশিদ আল-আফাসি।' },
-  en: { brand: 'Learn Quran by Listening', start: 'Alif Ba Ta', meet: '1. Letter names', voweled: '2. With vowel marks', join: '3. Join them', quizme: '4. Hear and choose', silent: 'Steps without a recording are shown but not spoken; the whole word plays at the end.', notYet: 'This sound has not been recorded yet.', reciterIs: 'Voice:', unchecked: 'not yet verified', needMore: 'More recordings are needed for this practice.', course: 'Course', month: 'Month', week: 'Week', day: 'Day', draft: 'This 180-day plan is a draft that no Quran teacher has reviewed yet.', progress: 'Progress', cont: 'Continue', done: 'Mark lesson complete', isDone: '✓ Completed', quiz: 'Monthly quiz', submit: 'Submit', passed: 'Passed', failed: 'You need 70% to pass', answerAll: 'Answer every question', soon: 'Added after review by a qualified teacher', hearLetters: 'Hear the letters in this lesson', prev: '← Previous', letters: 'Letters', harakat: 'Vowel marks', surah: 'Read along', listen: 'Hear & pick', spell: 'Spelling practice',
+  en: { brand: 'Learn Quran by Listening', start: 'Alif Ba Ta', meet: '1. Letter names', voweled: '2. With vowel marks', join: '3. Join them', quizme: '4. Hear and choose', silent: 'Steps without a recording are shown but not spoken; the whole word plays at the end.', tap: 'Click any letter to listen.', inExample: 'This sound is not recorded on its own yet. Hear it at the start of this word:', notYet: 'This sound has not been recorded yet.', reciterIs: 'Voice:', unchecked: 'not yet verified', needMore: 'More recordings are needed for this practice.', course: 'Course', month: 'Month', week: 'Week', day: 'Day', draft: 'This 180-day plan is a draft that no Quran teacher has reviewed yet.', progress: 'Progress', cont: 'Continue', done: 'Mark lesson complete', isDone: '✓ Completed', quiz: 'Monthly quiz', submit: 'Submit', passed: 'Passed', failed: 'You need 70% to pass', answerAll: 'Answer every question', soon: 'Added after review by a qualified teacher', hearLetters: 'Hear the letters in this lesson', prev: '← Previous', letters: 'Letters', harakat: 'Vowel marks', surah: 'Read along', listen: 'Hear & pick', spell: 'Spelling practice',
     speed: 'Speed', repeat: 'Repeat', stop: 'Stop', play: 'Listen', playAll: 'Whole ayah', forms: 'Start · middle · end',
     record: '🎙 Say it', stopRec: '⏹ Stop recording', mine: 'My voice', pick: 'Which letter does the word start with?', again: '🔊 Hear again', next: 'Next →',
     right: '✓ Correct!', wrong: '✗ Try again', score: 'Score', tiles: 'Level 1: arrange with vowel marks', type: 'Level 2: type it yourself', typeHint: 'Type the letters only (no vowel marks)',
@@ -140,22 +140,42 @@ const allLessons = () => COURSE.flatMap((m, i) => m.lessons.map((_, j) => `${i}-
 let manifestLoad;
 const manifest = () => manifestLoad ||= fetch('audio/letters/manifest.json').then(r => r.ok ? r.json() : null).catch(() => null).then(m => m || { sounds: {} });
 
+const startsWith = (w, ch, mark) => {
+  const first = clusters(w.ar)[0];
+  return isLetter(first[0], ch === 'ا' && mark ? 'ء' : ch) && (!mark || (first.includes(mark) && !first.includes('\u0651')));
+};
+// shortest word first, so the opening sound is easy to hear
+const exampleFor = (words, ch, mark) => words.filter(w => startsWith(w, ch, mark)).sort((a, b) => a.ar.length - b.ar.length)[0];
+let playOnOpen = false;
+
 const views = {
   async start(app, alive) {
     const m = await manifest(); if (!alive()) return;
+    const wordsReady = allWords().catch(() => []);
     const url = id => m.sounds[id] && 'audio/letters/' + m.sounds[id];
     const cur = +(store('start') ?? 1), letter = LETTERS[cur], id = letter[0];
     const tile = (sid, text, label) => `<button type="button" class="tile ${url(sid) ? '' : 'missing'}" data-s="${sid}"><span class="ar huge">${text}</span><span>${label}</span></button>`;
     const pair = [syllable(letter[1], '\u064E'), syllable('ت', '\u064E')];
     app.innerHTML = `${m.reciter ? `<p class="hint">${t('reciterIs')} ${esc(m.reciter)}${m.verified ? '' : ` (${t('unchecked')})`}</p>` : ''}
-      <div class="chips rtl">${LETTERS.map((x, i) => `<button type="button" class="ar ${i === cur ? 'on' : ''}" data-i="${i}">${x[1]}</button>`).join('')}</div><p id="msg" role="status" class="hint"></p>
+      <div class="chips rtl">${LETTERS.map((x, i) => `<button type="button" class="ar ${i === cur ? 'on' : ''}" data-i="${i}">${x[1]}</button>`).join('')}</div><div id="msg" role="status" class="card center">${t('tap')}</div>
       <section class="card center"><h3>${t('meet')}</h3><div class="grid">${tile(id + '-name', letter[1], esc(L(letter).name))}</div></section>
       <section class="card"><h3>${t('voweled')}</h3><div class="grid rtl">${VOWELS.map(([v, mark, bn, en]) => tile(`${id}-${v}`, syllable(letter[1], mark), lang === 'bn' ? bn : en)).join('')}</div></section>
       <section class="card center"><h3>${t('join')}</h3><p class="ar huge" dir="rtl">${pair[0]} + ${pair[1]} = ${pair.join('')}</p><button type="button" class="primary" id="joined">🔊 ${t('play')}</button></section>
       <section class="card center" id="drill"><h3>${t('quizme')}</h3></section><div id="recbox"></div>`;
     const missing = () => { $('#msg').textContent = t('notYet'); };
-    app.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { store('start', +b.dataset.i); render(); });
-    app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => url(b.dataset.s) ? play([{ url: url(b.dataset.s), el: b }]) : missing());
+    app.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { store('start', +b.dataset.i); playOnOpen = true; render(); });
+    const hearTile = async b => {
+      const sid = b.dataset.s;
+      if (url(sid)) return play([{ url: url(sid), el: b }]);
+      const mark = VOWELS.find(([v]) => sid.endsWith('-' + v))?.[1];
+      const word = exampleFor(await wordsReady, letter[1], mark);
+      if (!b.isConnected) return;
+      if (!word) return missing();
+      $('#msg').innerHTML = `${t('inExample')} <div class="ar huge" dir="rtl">${esc(word.ar)}</div><small dir="ltr">${esc(word.tr)} · ${esc(word.mean)}</small>`;
+      play([{ url: word.url, el: b }]);
+    };
+    app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => hearTile(b));
+    if (playOnOpen) { playOnOpen = false; hearTile($(`[data-s="${id}-name"]`)); }
     $('#joined').onclick = () => { const both = [url(id + '-fatha'), url('ta-fatha')]; both.every(Boolean) ? play(both.map(u => ({ url: u }))) : missing(); };
     recorderUI($('#recbox'));
     const have = VOWELS.filter(([v]) => url(`${id}-${v}`)), drill = $('#drill');
@@ -233,6 +253,7 @@ const views = {
         if (!alive() || !box.isConnected) return;
         const list = examples(words, l.ch);
         box.innerHTML = wordButtons(list); bindWords(box, list);
+        if (list.length) play([{ url: list[0].url, el: $('.word', box) }]);
       }).catch(() => { box.textContent = t('fail'); });
       done.add(l.id); store('heard', [...done]); b.classList.add('done');
       d.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
