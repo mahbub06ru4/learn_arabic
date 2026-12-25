@@ -12,7 +12,7 @@ Open http://localhost:8090. Plain HTML, CSS and JavaScript; no build step.
 
 - Text, word audio and meanings come from api.quran.com; ayah audio from verses.quran.com (Alafasy). Internet is required.
   The API sends a deprecation header: https://api-docs.quran.foundation/docs/quickstart/migration/
-- No computer voice is used. Single-letter Qari recordings are not available yet.
+- Letter names use the browser's Arabic computer voice until recorded (an exception to MASTER_PROMPT.md, at the owner's request). Letter vowel sounds: Hijaiyah dataset, CC BY 4.0, unverified.
 
 ## Not yet covered from MASTER_PROMPT.md
 

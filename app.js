@@ -5,38 +5,48 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 
 let lang = store('lang') || 'bn';
 const TEXT = {
-  bn: { brand: 'কুরআন শুনে শিখুন', start: 'আলিফ বা তা', meet: '১. বর্ণের নাম', voweled: '২. হরকতসহ', join: '৩. জোড়া লাগান', quizme: '৪. শুনে বেছে নিন', silent: 'যে ধাপের রেকর্ডিং নেই, সেটি শুধু দেখানো হয়; পুরো শব্দটি শেষে শোনা যাবে।', tap: 'যেকোনো বর্ণে ক্লিক করে শুনুন।', inExample: 'আলাদা ধ্বনির রেকর্ডিং এখনো নেই। এই শব্দের শুরুতে শুনুন:', notYet: 'এই ধ্বনি এখনো রেকর্ড হয়নি।', reciterIs: 'কণ্ঠ:', unchecked: 'যাচাই বাকি', needMore: 'অনুশীলনের জন্য আরও রেকর্ডিং দরকার।', course: 'কোর্স', month: 'মাস', week: 'সপ্তাহ', day: 'দিন', draft: '১৮০ দিনের এই পরিকল্পনা খসড়া; কোনো কুরআন শিক্ষক এখনো যাচাই করেননি।', progress: 'অগ্রগতি', cont: 'চালিয়ে যান', done: 'পাঠ শেষ করেছি', isDone: '✓ সম্পন্ন', quiz: 'মাসিক কুইজ', submit: 'জমা দিন', passed: 'উত্তীর্ণ', failed: 'উত্তীর্ণ হতে ৭০% লাগবে', answerAll: 'সব প্রশ্নের উত্তর দিন', soon: 'যোগ্য শিক্ষকের যাচাইয়ের পর যুক্ত হবে', hearLetters: 'এই পাঠের বর্ণ শুনুন', prev: '← আগেরটি', letters: 'বর্ণ', harakat: 'হারাকাত', surah: 'শুনে পড়ুন', listen: 'শুনে চিনুন', spell: 'বানান অনুশীলন',
+  bn: { brand: 'কুরআন শুনে শিখুন', start: 'আলিফ বা তা', meet: '১. বর্ণের নাম', voweled: '২. হরকতসহ', join: '৩. জোড়া লাগান', quizme: '৪. শুনে বেছে নিন', silent: 'যে ধাপের রেকর্ডিং নেই, সেটি শুধু দেখানো হয়; পুরো শব্দটি শেষে শোনা যাবে।', tap: 'যেকোনো বর্ণে ক্লিক করে শুনুন।', inExample: 'আলাদা ধ্বনির রেকর্ডিং এখনো নেই। এই শব্দের শুরুতে শুনুন:', noPlay: 'অডিও বাজানো যায়নি। আবার ক্লিক করুন বা অন্য ব্রাউজারে খুলুন।', noVoice: 'এই ডিভাইসে আরবি কণ্ঠ নেই, তাই বর্ণের নাম বাজছে না।', computerName: 'বর্ণের নাম কম্পিউটার-কণ্ঠে; উচ্চারণ শিক্ষকের কাছে যাচাই করুন।', readAll: 'সব বর্ণ পড়ুন', notYet: 'এই ধ্বনি এখনো রেকর্ড হয়নি।', reciterIs: 'কণ্ঠ:', unchecked: 'যাচাই বাকি', needMore: 'অনুশীলনের জন্য আরও রেকর্ডিং দরকার।', course: 'কোর্স', month: 'মাস', week: 'সপ্তাহ', day: 'দিন', draft: '১৮০ দিনের এই পরিকল্পনা খসড়া; কোনো কুরআন শিক্ষক এখনো যাচাই করেননি।', progress: 'অগ্রগতি', cont: 'চালিয়ে যান', done: 'পাঠ শেষ করেছি', isDone: '✓ সম্পন্ন', quiz: 'মাসিক কুইজ', submit: 'জমা দিন', passed: 'উত্তীর্ণ', failed: 'উত্তীর্ণ হতে ৭০% লাগবে', answerAll: 'সব প্রশ্নের উত্তর দিন', soon: 'যোগ্য শিক্ষকের যাচাইয়ের পর যুক্ত হবে', hearLetters: 'এই পাঠের বর্ণ শুনুন', prev: '← আগেরটি', letters: 'বর্ণ', harakat: 'হারাকাত', surah: 'শুনে পড়ুন', listen: 'শুনে চিনুন', spell: 'বানান অনুশীলন',
     speed: 'গতি', repeat: 'পুনরাবৃত্তি', stop: 'থামান', play: 'শুনুন', playAll: 'পুরো আয়াত', forms: 'শুরুতে · মাঝে · শেষে',
     record: '🎙 নিজে বলুন', stopRec: '⏹ রেকর্ড শেষ', mine: 'আমার কণ্ঠ', pick: 'শব্দটি কোন বর্ণ দিয়ে শুরু?', again: '🔊 আবার শুনুন', next: 'পরেরটি →',
     right: '✓ সঠিক!', wrong: '✗ আবার চেষ্টা করুন', score: 'স্কোর', tiles: 'ধাপ ১: হরকতসহ সাজান', type: 'ধাপ ২: নিজে লিখুন', typeHint: 'শুধু বর্ণগুলো লিখুন (হরকত ছাড়া)',
     check: 'যাচাই করুন', clear: 'মুছুন', show: 'উত্তর দেখুন', loading: 'লোড হচ্ছে…', fail: 'আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',
-    human: 'সব অডিও মানুষের তিলাওয়াত; কম্পিউটার-কণ্ঠ নেই। আলাদা বর্ণের ক্বারী-রেকর্ডিং এখনো যুক্ত হয়নি, তাই কুরআনের শব্দে বর্ণটি শুনুন।', inWords: 'কুরআনের শব্দে শুনুন', noExample: 'এই অংশে উদাহরণ নেই।', micFail: 'মাইক্রোফোন ব্যবহার করা যায়নি।',
+    human: 'কুরআনের অডিও মানুষের তিলাওয়াত; বর্ণের নাম কম্পিউটার-কণ্ঠে। আলাদা বর্ণের ক্বারী-রেকর্ডিং এখনো যুক্ত হয়নি, তাই কুরআনের শব্দে বর্ণটি শুনুন।', inWords: 'কুরআনের শব্দে শুনুন', noExample: 'এই অংশে উদাহরণ নেই।', micFail: 'মাইক্রোফোন ব্যবহার করা যায়নি।',
     teacher: 'এটি অনুশীলনের সহায়ক, যোগ্য কুরআন শিক্ষকের বিকল্প নয়। মাখরাজ ও তাজবীদ শিক্ষকের কাছে শুনিয়ে ঠিক করুন।',
-    credits: 'কুরআনের টেক্সট, শব্দ-অডিও ও অনুবাদ: Quran.com (Quran Foundation)। আয়াত তিলাওয়াত: মিশারি রাশিদ আল-আফাসি।' },
-  en: { brand: 'Learn Quran by Listening', start: 'Alif Ba Ta', meet: '1. Letter names', voweled: '2. With vowel marks', join: '3. Join them', quizme: '4. Hear and choose', silent: 'Steps without a recording are shown but not spoken; the whole word plays at the end.', tap: 'Click any letter to listen.', inExample: 'This sound is not recorded on its own yet. Hear it at the start of this word:', notYet: 'This sound has not been recorded yet.', reciterIs: 'Voice:', unchecked: 'not yet verified', needMore: 'More recordings are needed for this practice.', course: 'Course', month: 'Month', week: 'Week', day: 'Day', draft: 'This 180-day plan is a draft that no Quran teacher has reviewed yet.', progress: 'Progress', cont: 'Continue', done: 'Mark lesson complete', isDone: '✓ Completed', quiz: 'Monthly quiz', submit: 'Submit', passed: 'Passed', failed: 'You need 70% to pass', answerAll: 'Answer every question', soon: 'Added after review by a qualified teacher', hearLetters: 'Hear the letters in this lesson', prev: '← Previous', letters: 'Letters', harakat: 'Vowel marks', surah: 'Read along', listen: 'Hear & pick', spell: 'Spelling practice',
+    credits: 'কুরআনের টেক্সট, শব্দ-অডিও ও অনুবাদ: Quran.com (Quran Foundation)। আয়াত তিলাওয়াত: মিশারি রাশিদ আল-আফাসি। বর্ণের ধ্বনি: Hijaiyah dataset, Aaz M Hafidz Azis (CC BY 4.0), ছাঁটা ও ভলিউম ঠিক করা; যাচাই বাকি।' },
+  en: { brand: 'Learn Quran by Listening', start: 'Alif Ba Ta', meet: '1. Letter names', voweled: '2. With vowel marks', join: '3. Join them', quizme: '4. Hear and choose', silent: 'Steps without a recording are shown but not spoken; the whole word plays at the end.', tap: 'Click any letter to listen.', inExample: 'This sound is not recorded on its own yet. Hear it at the start of this word:', noPlay: 'The audio could not play. Click again or try another browser.', noVoice: 'This device has no Arabic voice, so letter names cannot play.', computerName: 'Letter names use a computer voice; check pronunciation with a teacher.', readAll: 'Read all letters', notYet: 'This sound has not been recorded yet.', reciterIs: 'Voice:', unchecked: 'not yet verified', needMore: 'More recordings are needed for this practice.', course: 'Course', month: 'Month', week: 'Week', day: 'Day', draft: 'This 180-day plan is a draft that no Quran teacher has reviewed yet.', progress: 'Progress', cont: 'Continue', done: 'Mark lesson complete', isDone: '✓ Completed', quiz: 'Monthly quiz', submit: 'Submit', passed: 'Passed', failed: 'You need 70% to pass', answerAll: 'Answer every question', soon: 'Added after review by a qualified teacher', hearLetters: 'Hear the letters in this lesson', prev: '← Previous', letters: 'Letters', harakat: 'Vowel marks', surah: 'Read along', listen: 'Hear & pick', spell: 'Spelling practice',
     speed: 'Speed', repeat: 'Repeat', stop: 'Stop', play: 'Listen', playAll: 'Whole ayah', forms: 'Start · middle · end',
     record: '🎙 Say it', stopRec: '⏹ Stop recording', mine: 'My voice', pick: 'Which letter does the word start with?', again: '🔊 Hear again', next: 'Next →',
     right: '✓ Correct!', wrong: '✗ Try again', score: 'Score', tiles: 'Level 1: arrange with vowel marks', type: 'Level 2: type it yourself', typeHint: 'Type the letters only (no vowel marks)',
     check: 'Check', clear: 'Clear', show: 'Show answer', loading: 'Loading…', fail: 'Could not load. Check your internet connection and try again.',
-    human: 'All audio is human recitation; there is no computer voice. Recordings of single letters by a Qari are not added yet, so hear each letter inside Quran words.', inWords: 'Hear it in Quran words', noExample: 'No example in this selection.', micFail: 'Could not use the microphone.',
+    human: 'Quran audio is human recitation; letter names use a computer voice. Recordings of single letters by a Qari are not added yet, so hear each letter inside Quran words.', inWords: 'Hear it in Quran words', noExample: 'No example in this selection.', micFail: 'Could not use the microphone.',
     teacher: 'This is a practice aid, not a replacement for a qualified Quran teacher. Have a teacher check your makhraj and tajweed.',
-    credits: 'Quran text, word audio and translation: Quran.com (Quran Foundation). Ayah recitation: Mishary Rashid Alafasy.' },
+    credits: 'Quran text, word audio and translation: Quran.com (Quran Foundation). Ayah recitation: Mishary Rashid Alafasy. Letter sounds: Hijaiyah dataset by Aaz M Hafidz Azis (CC BY 4.0), trimmed and volume adjusted; not yet verified.' },
 };
 const t = k => TEXT[lang][k];
 const L = x => ({ id: x[0], ch: x[1], say: x[2], name: lang === 'bn' ? x[3] : x[4], makhraj: lang === 'bn' ? x[5] : x[6] });
 
-/* ---------- audio: human recordings only, never a computer voice ---------- */
+/* ---------- audio: human recordings; computer voice only for unrecorded letter names ---------- */
 let player = new Audio(), run = 0;
 
-function stop() { run++; player.pause(); document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing')); }
+function stop() { run++; player.pause(); window.speechSynthesis?.cancel(); document.querySelectorAll('.playing').forEach(e => e.classList.remove('playing')); }
 
+// computer voice, used only for letter names that have no recording yet
+const arabicVoice = () => window.speechSynthesis?.getVoices().find(v => /^ar([-_]|$)/i.test(v.lang));
+window.speechSynthesis?.getVoices(); // voices load lazily; ask early
 function playOne(item) {
   return new Promise(done => {
+    if (item.name) {
+      const voice = arabicVoice();
+      if (!voice) { $('#notice').hidden = false; $('#notice').textContent = t('noVoice'); return done(); }
+      const u = new SpeechSynthesisUtterance(item.name);
+      u.voice = voice; u.lang = voice.lang; u.rate = +$('#speed').value * 0.7; u.onend = u.onerror = done;
+      return speechSynthesis.speak(u);
+    }
     if (!item.url) return setTimeout(done, 900); // a spelling step with no recording is shown, not spoken
     player.src = item.url; player.playbackRate = +$('#speed').value;
     player.onended = player.onpause = done;
     player.onerror = () => { $('#notice').hidden = false; $('#notice').textContent = t('fail'); done(); };
-    player.play().catch(done);
+    player.play().catch(e => { if (e.name !== 'AbortError') { $('#notice').hidden = false; $('#notice').textContent = `${t('noPlay')} (${e.name})`; } done(); });
   });
 }
 // items: [{url, el?}], el is highlighted while it plays
@@ -138,7 +148,7 @@ const allLessons = () => COURSE.flatMap((m, i) => m.lessons.map((_, j) => `${i}-
 
 // teacher recordings, unpacked from the ZIP made by record.html
 let manifestLoad;
-const manifest = () => manifestLoad ||= fetch('audio/letters/manifest.json').then(r => r.ok ? r.json() : null).catch(() => null).then(m => m || { sounds: {} });
+const manifest = () => manifestLoad ||= fetch('audio/letters/manifest.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null).then(m => m || { sounds: {} });
 
 const startsWith = (w, ch, mark) => {
   const first = clusters(w.ar)[0];
@@ -148,17 +158,21 @@ const startsWith = (w, ch, mark) => {
 const exampleFor = (words, ch, mark) => words.filter(w => startsWith(w, ch, mark)).sort((a, b) => a.ar.length - b.ar.length)[0];
 let playOnOpen = false;
 
+// every letter name in order; els are the on-screen letters to highlight
+const readAll = async els => { const { sounds } = await manifest(); play(LETTERS.map((x, i) => { const file = sounds[`${x[0]}-name`]; return { ...(file ? { url: 'audio/letters/' + file } : { name: x[2] }), el: els[i] }; })); };
+const readAllButton = () => `<p><button type="button" class="primary" id="readall">▶ ${t('readAll')}</button></p>`;
+
 const views = {
   async start(app, alive) {
     const m = await manifest(); if (!alive()) return;
     const wordsReady = allWords().catch(() => []);
     const url = id => m.sounds[id] && 'audio/letters/' + m.sounds[id];
-    const cur = +(store('start') ?? 1), letter = LETTERS[cur], id = letter[0];
+    const cur = +(store('start') ?? 0), letter = LETTERS[cur], id = letter[0];
     const tile = (sid, text, label) => `<button type="button" class="tile ${url(sid) ? '' : 'missing'}" data-s="${sid}"><span class="ar huge">${text}</span><span>${label}</span></button>`;
     const pair = [syllable(letter[1], '\u064E'), syllable('ت', '\u064E')];
     app.innerHTML = `${m.reciter ? `<p class="hint">${t('reciterIs')} ${esc(m.reciter)}${m.verified ? '' : ` (${t('unchecked')})`}</p>` : ''}
-      <div class="chips rtl">${LETTERS.map((x, i) => `<button type="button" class="ar ${i === cur ? 'on' : ''}" data-i="${i}">${x[1]}</button>`).join('')}</div><div id="msg" role="status" class="card center">${t('tap')}</div>
-      <section class="card center"><h3>${t('meet')}</h3><div class="grid">${tile(id + '-name', letter[1], esc(L(letter).name))}</div></section>
+      ${readAllButton()}<div class="chips rtl">${LETTERS.map((x, i) => `<button type="button" class="ar ${i === cur ? 'on' : ''}" data-i="${i}">${x[1]}</button>`).join('')}</div><div id="msg" role="status" class="card center">${t('tap')}</div>
+      <section class="card center"><h3>${t('meet')}</h3>${url(id + '-name') ? '' : `<p class="hint">${t('computerName')}</p>`}<div class="grid">${tile(id + '-name', letter[1], esc(L(letter).name))}</div></section>
       <section class="card"><h3>${t('voweled')}</h3><div class="grid rtl">${VOWELS.map(([v, mark, bn, en]) => tile(`${id}-${v}`, syllable(letter[1], mark), lang === 'bn' ? bn : en)).join('')}</div></section>
       <section class="card center"><h3>${t('join')}</h3><p class="ar huge" dir="rtl">${pair[0]} + ${pair[1]} = ${pair.join('')}</p><button type="button" class="primary" id="joined">🔊 ${t('play')}</button></section>
       <section class="card center" id="drill"><h3>${t('quizme')}</h3></section><div id="recbox"></div>`;
@@ -167,6 +181,7 @@ const views = {
     const hearTile = async b => {
       const sid = b.dataset.s;
       if (url(sid)) return play([{ url: url(sid), el: b }]);
+      if (sid.endsWith('-name')) return play([{ name: letter[2], el: b }]);
       const mark = VOWELS.find(([v]) => sid.endsWith('-' + v))?.[1];
       const word = exampleFor(await wordsReady, letter[1], mark);
       if (!b.isConnected) return;
@@ -178,6 +193,7 @@ const views = {
     if (playOnOpen) { playOnOpen = false; hearTile($(`[data-s="${id}-name"]`)); }
     $('#joined').onclick = () => { const both = [url(id + '-fatha'), url('ta-fatha')]; both.every(Boolean) ? play(both.map(u => ({ url: u }))) : missing(); };
     recorderUI($('#recbox'));
+    $('#readall').onclick = () => readAll(app.querySelectorAll('[data-i]'));
     const have = VOWELS.filter(([v]) => url(`${id}-${v}`)), drill = $('#drill');
     if (have.length < 2) return drill.insertAdjacentHTML('beforeend', `<p class="hint">${t('needMore')}</p>`);
     const round = () => {
@@ -240,7 +256,8 @@ const views = {
 
   async letters(app, alive) {
     const done = new Set(store('heard') || []);
-    app.innerHTML = `<p class="hint">${t('human')}</p><div id="detail" class="card" hidden></div><div class="grid rtl">${LETTERS.map((x, i) => { const l = L(x); return `<button type="button" class="tile ${done.has(l.id) ? 'done' : ''}" data-i="${i}"><span class="ar big">${l.ch}</span><span>${esc(l.name)}</span></button>`; }).join('')}</div>`;
+    app.innerHTML = `<p class="hint">${t('human')}</p>${readAllButton()}<div id="detail" class="card" hidden></div><div class="grid rtl">${LETTERS.map((x, i) => { const l = L(x); return `<button type="button" class="tile ${done.has(l.id) ? 'done' : ''}" data-i="${i}"><span class="ar big">${l.ch}</span><span>${esc(l.name)}</span></button>`; }).join('')}</div>`;
+    $('#readall').onclick = () => readAll(app.querySelectorAll('.tile'));
     app.querySelectorAll('.tile').forEach(b => b.onclick = async () => {
       const l = L(LETTERS[b.dataset.i]), d = $('#detail'), z = '\u200D';
       // alif, dal, dhal, ra, zay, waw join only to the letter before; hamza never joins
@@ -253,8 +270,11 @@ const views = {
         if (!alive() || !box.isConnected) return;
         const list = examples(words, l.ch);
         box.innerHTML = wordButtons(list); bindWords(box, list);
-        if (list.length) play([{ url: list[0].url, el: $('.word', box) }]);
       }).catch(() => { box.textContent = t('fail'); });
+      manifest().then(m => {
+        const file = m.sounds[`${l.id}-name`];
+        if (box.isConnected) play([file ? { url: 'audio/letters/' + file, el: d } : { name: l.say, el: d }]);
+      });
       done.add(l.id); store('heard', [...done]); b.classList.add('done');
       d.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     });
